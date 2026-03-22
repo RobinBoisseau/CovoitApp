@@ -18,15 +18,10 @@ class Employe extends Model
         return $this->hasMany(Voiture::class, 'employe_id');
     }
 
-    /**
-     * Correction de l'erreur SQL : On précise le nom de la table pivot 'frequente'
-     */
     public function campuses(): BelongsToMany
-{
-    // On précise : Table pivot, Clé de l'employé, Clé du campus
-    // VERIFIE BIEN DANS phpMyAdmin : si tes colonnes s'appellent 'id_employe', mets 'id_employe'
-    return $this->belongsToMany(Campus::class, 'frequente', 'employe_id', 'campus_id');
-}
+    {
+        return $this->belongsToMany(Campus::class, 'frequente', 'idEmploye', 'idCampus');
+    }
 
     public function compterVoitures() {
         return $this->voitures()->count();
